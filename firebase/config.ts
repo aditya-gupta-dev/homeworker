@@ -1,14 +1,17 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
+import * as process from "process"; 
 
 const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_FIREBASE_AUTH_DOMAIN",
-  projectId: "YOUR_FIREBASE_PROJECT_ID",
-  storageBucket: "YOUR_FIREBASE_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_FIREBASE_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID",
+  apiKey: process.env.BUN_PUBLIC_API_KEY,
+  authDomain: process.env.BUN_PUBLIC_AUTH_DOMAIN,
+  projectId: process.env.BUN_PUBLIC_PROJECT_ID,
+  storageBucket: process.env.BUN_PUBLIC_STORAGE_BUCKET,
+  messagingSenderId: process.env.BUN_PUBLIC_MESSAGING_SENDER_ID,
+  appId: process.env.BUN_PUBLIC_APP_ID,
+  measurementId: process.env.BUN_PUBLIC_MEASURMENT_ID
 };
+
 
 export const firebaseApp = initializeApp(firebaseConfig);
 export const auth = getAuth(firebaseApp);

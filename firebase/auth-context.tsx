@@ -40,7 +40,7 @@ export function useAuth() {
   const context = useContext(AuthContext);
 
   if (!context) {
-    throw new Error("useFirebaseAuth must be used inside FirebaseAuthProvider");
+    throw new Error("useAuth must be used inside FirebaseAuthProvider");
   }
 
   return context;

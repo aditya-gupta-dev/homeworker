@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
-import { useFirebaseAuth } from "./auth-context";
+import { useAuth } from "./auth-context";
 
 function LoadingState() {
   return (
@@ -11,7 +11,7 @@ function LoadingState() {
 }
 
 export function SignedIn({ children }: { children: ReactNode }) {
-  const { isLoaded, isSignedIn } = useFirebaseAuth();
+  const { isLoaded, isSignedIn } = useAuth();
 
   if (!isLoaded || !isSignedIn) {
     return null;
@@ -21,7 +21,7 @@ export function SignedIn({ children }: { children: ReactNode }) {
 }
 
 export function SignedOut({ children }: { children: ReactNode }) {
-  const { isLoaded, isSignedIn } = useFirebaseAuth();
+  const { isLoaded, isSignedIn } = useAuth();
 
   if (!isLoaded || isSignedIn) {
     return null;
@@ -38,7 +38,7 @@ export function RequireAuth({
   redirectTo?: string;
 }) {
   const location = useLocation();
-  const { isLoaded, isSignedIn } = useFirebaseAuth();
+  const { isLoaded, isSignedIn } = useAuth();
 
   if (!isLoaded) {
     return <LoadingState />;
